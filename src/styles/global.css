@@ -234,6 +234,8 @@ ol { padding: 0; list-style: none; }
 .season-hero a.link { color: var(--on-dark); }
 .season-hero > img { flex: 1 1 520px; width: auto; min-width: 0; align-self: stretch; min-height: 520px; max-height: 760px; }
 .btn-light, .btn-light:hover { background: var(--on-dark); color: #1e1c19; }
+/* a landscape product photo is shown whole, so no gift is cropped out */
+.season-hero > img.whole { object-fit: contain; min-height: 0; align-self: center; }
 .season-band { background: var(--ink); color: var(--on-dark); }
 .season-band .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; padding-top: 28px; padding-bottom: 28px; }
 .season-band .name { font-family: var(--display); font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; }

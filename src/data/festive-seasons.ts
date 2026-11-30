@@ -5,6 +5,8 @@
 //
 // Add a festival by adding an entry. Keep `live: false` until copy and photo are signed off.
 
+import { christmasGifts, giftHampers, type GiftHamper } from './gift-hampers'
+
 export type FestiveSeason = {
   id: string
   live: boolean
@@ -18,6 +20,11 @@ export type FestiveSeason = {
   headline: string
   intro: string
   heroImage: { src: string; alt: string }
+  /** Gifts shown instead of the year-round sets while this season is on. */
+  gifts: GiftHamper[]
+  /** Heading above the gifts, and the line in the homepage band. */
+  giftsHeading: string
+  bandLine: string
   enquiry: string
   metaTitle: string
 }
@@ -33,10 +40,13 @@ export const festiveSeasons: FestiveSeason[] = [
     until: '2027-01-06',
     eyebrow: 'Christmas and New Year gifting',
     headline: 'Handmade gifts for Christmas and the New Year',
-    intro: 'Three gift sets, each made to order on our farm in South Goa. Something small for the people you see every day, and something fuller for family.',
-    heroImage: { src: '/images/gifting/jute-bag-farm.webp', alt: 'A jute gift bag with a kraft card, a wrapped soap and two handmade soaps on a wooden board, with greenery behind' },
-    enquiry: 'Hi Healing Soil, I would like to ask about a gift set for Christmas or the New Year.',
-    metaTitle: 'Christmas and New Year Gift Hampers | Healing Soil',
+    intro: 'A rose-shaped soap, made to order on our farm in South Goa. One tied to a card for the tree, or two in a box.',
+    heroImage: { src: '/images/gifting/christmas-rose-gifts.webp', alt: 'Two rose-shaped soaps in an open kraft box, a closed box with a Merry Christmas band, and a rose soap tied to a Christmas card' },
+    gifts: christmasGifts,
+    giftsHeading: 'Two ways to give a rose',
+    bandLine: 'Rose soap gifts, made to order',
+    enquiry: 'Hi Healing Soil, I would like to ask about a rose soap gift for Christmas or the New Year.',
+    metaTitle: 'Christmas Rose Soap Gifts | Healing Soil',
   },
 ]
 
@@ -47,3 +57,6 @@ export function activeSeason(now: Date = new Date()): FestiveSeason | null {
   const today = istDate(now)
   return festiveSeasons.find((s) => s.live && today >= s.from && today <= s.until) ?? null
 }
+
+/** The gifts on offer today: the season's own, or the year-round sets. */
+export const currentGifts = (now?: Date): GiftHamper[] => activeSeason(now)?.gifts ?? giftHampers

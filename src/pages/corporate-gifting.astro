@@ -1,48 +1,49 @@
 ---
 import Base from '../layouts/Base.astro'
-import { giftHampers } from '../data/gift-hampers'
-import { activeSeason } from '../data/festive-seasons'
+import { activeSeason, currentGifts } from '../data/festive-seasons'
 import { whatsappLink } from '../config/site'
 
 // Ad landing page for teams and clients. noindex while it is ad-only. No prices and no tax or
 // invoice wording: every set is quoted in the WhatsApp conversation.
 const season = activeSeason()
-const quote = (set: string) => `Hi Healing Soil, I would like a quote for corporate gifts.\nSet: ${set}\nQuantity: \nCity: \nNeeded by: `
+const gifts = currentGifts()
+const hero = season?.heroImage ?? { src: '/images/gifting/jute-bag-farm.webp', alt: 'A jute gift bag with a kraft card, a wrapped soap and two handmade soaps on a wooden board' }
+const quote = (set: string) => `Hi Healing Soil, I would like a quote for corporate gifts.\nGift: ${set}\nQuantity: \nCity: \nNeeded by: `
 const steps = [
-  ['Tell us', 'The set, how many, the city and the date you need them by.'],
+  ['Tell us', 'The gift, how many, the city and the date you need them by.'],
   ['We quote', 'What we can make in that time, with delivery included.'],
   ['Made after you confirm', 'Nothing sits on a shelf. We ship from our farm in South Goa.'],
 ]
 ---
-<Base title="Corporate Gifting | Healing Soil" description="Handmade soap gift sets for teams and clients, made to order on our farm in South Goa." image="/images/gifting/jute-bag-farm.webp" noindex>
+<Base title="Corporate Gifting | Healing Soil" description="Handmade soap gifts for teams and clients, made to order on our farm in South Goa." image={hero.src} noindex>
   <section class="season-hero">
     <div class="season-copy">
       <div>
         <div class="label">{season ? `Corporate gifting · ${season.name}` : 'Corporate gifting'}</div>
         <h1>Handmade soap gifts for your team</h1>
-        <p>Small batches, made on our farm in South Goa and packed as gift sets. For {season ? 'Christmas, the New Year, ' : ''}a client thank-you, a new joiner or a team offsite. Everything is made to order.</p>
+        <p>Small batches, made on our farm in South Goa and packed for giving. For {season ? 'Christmas, the New Year, ' : ''}a client thank-you, a new joiner or a team offsite. Everything is made to order.</p>
         <div class="hero-actions">
           <a class="btn btn-light" href={whatsappLink(quote('Not sure yet'))}>Ask for a quote</a>
-          <a class="link" href="#sets">See the sets</a>
+          <a class="link" href="#sets">See the gifts</a>
         </div>
         {season && <p class="small">{season.dateNote} Allow 2 to 3 days to make, then about 4 to 7 days for delivery. Larger quantities take longer.</p>}
       </div>
     </div>
-    <img class="photo" src="/images/gifting/jute-bag-farm.webp" alt="A jute gift bag with a kraft card, a wrapped soap and two handmade soaps on a wooden board" width="900" height="1200" fetchpriority="high" />
+    <img class={season ? 'photo whole' : 'photo'} src={hero.src} alt={hero.alt} width="900" height="1200" fetchpriority="high" />
   </section>
 
   <section class="wrap section" id="sets">
     <div class="section-head">
-      <div><div class="label">The sets</div><h2 class="h2">Three ways to give</h2></div>
-      <p>Tell us the set, how many and where they are going, and we will send a quote on WhatsApp.</p>
+      <div><div class="label">The gifts</div><h2 class="h2">{season?.giftsHeading ?? 'Three ways to give'}</h2></div>
+      <p>Tell us the gift, how many and where they are going, and we will send a quote on WhatsApp.</p>
     </div>
     <div class="sq-grid">
-      {giftHampers.map((h) => (
+      {gifts.map((h) => (
         <div class="sq">
           <img class="photo" src={h.image.src} alt={h.image.alt} width="800" height="800" loading="lazy" style={`object-position:${h.image.position ?? '50% 50%'}`} />
           <div class="row"><span class="name">{h.name}</span></div>
           <p class="d">{h.summary}</p>
-          <div class="price"><a class="link-line" href={whatsappLink(quote(`${h.name} (${h.contents.join(', ')})`))}>Ask about this set</a></div>
+          <div class="price"><a class="link-line" href={whatsappLink(quote(`${h.name} (${h.contents.join(', ')})`))}>Ask about this gift</a></div>
         </div>
       ))}
     </div>
