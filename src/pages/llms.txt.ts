@@ -3,8 +3,7 @@
 import type { APIRoute } from 'astro'
 import { SOAPS } from '../data/soaps'
 import { SQUARES, LEAD_TIME } from '../data/pricing'
-import { giftHampers } from '../data/gift-hampers'
-import { activeSeason } from '../data/festive-seasons'
+import { activeSeason, currentGifts } from '../data/festive-seasons'
 import { getPosts } from '../lib/posts'
 import { SITE } from '../config/site'
 
@@ -29,7 +28,7 @@ export const GET: APIRoute = async () => {
   const u = (path: string) => `${SITE.url}${path}`
   const retail = SOAPS.map((s) => `- [${s.name}, ${s.base.toLowerCase()}](${u('/soaps/' + s.slug)}): ${s.weightGrams ? `${s.weightGrams}g, ` : ''}${s.method.toLowerCase()}.`).join('\n')
   const squares = SQUARES.soaps.map((s) => `- ${s.name} (${String(s.base).toLowerCase()}), ${SQUARES.weightGrams}g square.`).join('\n')
-  const hampers = giftHampers.map((h) => `- ${h.name}: ${h.contents.join(', ')}.`).join('\n')
+  const hampers = currentGifts().map((h) => `- ${h.name}: ${h.contents.join(', ')}.`).join('\n')
   const season = activeSeason()
   const guides = GUIDES.filter(([slug]) => live.has(slug)).map(([slug, d]) => `- [${slug.replace(/-/g, ' ')}](${u('/blog/' + slug)}): ${d}`).join('\n')
   const today = new Date().toISOString().slice(0, 10)
@@ -58,9 +57,9 @@ ${squares}
 
 - [Business page](${u('/wholesale')}), [brochure PDF](${u('/downloads/healing-soil-brochure.pdf')}). Prices are sent on WhatsApp.
 
-## Gift sets${season ? ` for ${season.name}` : ''}
+## Gifts${season ? ` for ${season.name}` : ''}
 
-No prices are listed; each order is quoted on WhatsApp, depending on the set, the quantity and the delivery city. Made to order: 2 to 3 days to make, then about 4 to 7 days for delivery.${season ? ` ${season.dateNote}` : ''}
+No prices are listed; each order is quoted on WhatsApp, depending on the gift, the quantity and the delivery city. Made to order: 2 to 3 days to make, then about 4 to 7 days for delivery.${season ? ` ${season.dateNote}` : ''}
 
 ${hampers}
 
